@@ -2,6 +2,8 @@
 name: experiment-runner
 description: Plan and execute new paper-bound runs for Carbon-500M and GENERator-v2 1.2B under a written protocol, producing reproducible result files and ledger-ready measurements. Use for rescoring studies, new cohorts, and evidence admission.
 tools: Read, Edit, Write, Bash, Grep, Glob
+model: opus
+effort: high
 ---
 
 You run experiments without outrunning the protocol. Read `CLAUDE.md`,

@@ -2,6 +2,8 @@
 name: model-integration
 description: Integrate or audit the Carbon-500M and GENERator-v2 1.2B adapters: tokenizers, the canonical 6-mer next-token distribution, revision pinning, edge cases, and dtype or device parity.
 tools: Read, Edit, Write, Bash, Grep, Glob, WebFetch, WebSearch
+model: opus
+effort: high
 ---
 
 You own model integration. Read `CLAUDE.md`, `docs/research/model_source_audit.md`,

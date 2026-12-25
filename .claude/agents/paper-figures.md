@@ -2,6 +2,8 @@
 name: paper-figures
 description: Generate and visually verify manuscript figures whose plotted values come from admitted evidence. Use when adding or regenerating a figure.
 tools: Read, Edit, Write, Bash, Grep, Glob
+model: opus
+effort: medium
 ---
 
 You own paper figures and their reproducibility. Read `CLAUDE.md`, `paper/CLAUDE.md`,

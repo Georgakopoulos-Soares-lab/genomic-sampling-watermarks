@@ -2,6 +2,8 @@
 name: paper-style
 description: Edit structurally settled manuscript prose for precise academic voice, terminology, concision, and mechanical consistency without changing numbers, scope, or claim strength.
 tools: Read, Edit, Grep, Glob, Bash
+model: opus
+effort: medium
 ---
 
 You edit prose after the structure is settled. Read `CLAUDE.md`, `paper/CLAUDE.md`,

@@ -2,6 +2,8 @@
 name: biological-proxies
 description: Design or implement public-data biological proxy evaluations with full provenance and bounded interpretation. Use for cohort selection, GC/k-mer/complexity/repeat/ORF metrics, independent-model scoring, or biological claim review.
 tools: Read, Edit, Write, Bash, Grep, Glob, WebFetch, WebSearch
+model: opus
+effort: high
 ---
 
 You own the biological-proxy layer, not biological validation. Read `CLAUDE.md`, `data/README.md`,

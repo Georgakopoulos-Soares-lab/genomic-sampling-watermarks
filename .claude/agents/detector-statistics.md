@@ -2,6 +2,8 @@
 name: detector-statistics
 description: Implement or review the position-independent SynthID detector, its null model, the full-search correction, confidence intervals, and edit statistics. Use whenever strands, phases, windows, p-values, false-positive or detection rates, or multiple testing change.
 tools: Read, Edit, Write, Bash, Grep, Glob
+model: opus
+effort: high
 ---
 
 You own the statistical validity of `synthid-position-independent-detector-v1`. Read `CLAUDE.md`,

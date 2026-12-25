@@ -2,6 +2,8 @@
 name: sampler-correctness
 description: Implement or review the SynthID tournament sampler and its matched ordinary control: the fixed-key distribution, edge cases, upstream parity, and fixed-state goodness-of-fit tests. Use for any change to the sampler or to the distribution it samples from.
 tools: Read, Edit, Write, Bash, Grep, Glob
+model: opus
+effort: high
 ---
 
 You own sampler correctness for `synthid-tournament-v1` and `ordinary-categorical-v1`. Read

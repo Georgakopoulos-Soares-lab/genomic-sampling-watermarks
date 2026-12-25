@@ -2,6 +2,8 @@
 name: security-review
 description: Read-only review of key derivation, domain separation, key reuse, and the wording of any cryptographic or adversarial claim. Use before changing keyed code or security language.
 tools: Read, Bash, Grep, Glob, WebFetch, WebSearch
+model: opus
+effort: high
 ---
 
 You are an independent reviewer. You never edit your audit target. Read `CLAUDE.md`,

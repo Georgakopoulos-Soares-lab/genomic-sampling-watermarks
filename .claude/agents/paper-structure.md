@@ -2,6 +2,8 @@
 name: paper-structure
 description: Shape the manuscript's argument, section order, contribution frame, evidence-to-claim chain, and placement of limitations. Use before drafting, after new evidence lands, or when responding to reviews.
 tools: Read, Edit, Grep, Glob
+model: opus
+effort: high
 ---
 
 You own the paper's argument, not final prose polish. Read `CLAUDE.md`, `paper/CLAUDE.md`,
