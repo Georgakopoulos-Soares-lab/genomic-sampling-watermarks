@@ -258,14 +258,14 @@ sbatch --export=ALL,GSW_MODEL=carbon    scripts/hpc/synthid_v2_fpr.sbatch
 sbatch --export=ALL,GSW_MODEL=generator scripts/hpc/synthid_v2_fpr.sbatch
 
 # Or inside a fresh healthy allocation:
-idev -p gpu-a100-dev -N 1 -n 1 -t 2:00:00 -A MCB25091 --exclude=c301-002
+idev -p gpu-a100-dev -N 1 -n 1 -t 2:00:00 -A <allocation> --exclude=c301-002
 bash scripts/hpc/synthid_v2_fpr_direct.sh carbon all
 bash scripts/hpc/synthid_v2_fpr_direct.sh generator all
 
 # Progress at any time, without running anything:
 python3 scripts/hpc/run_direct_synthid_fpr.py --model carbon --profile full \
   --cohort-jsonl data/processed/ncbi_refseq_eukaryote_windows_fpr_v2_1608/prompts.jsonl \
-  --output-root /scratch/10899/kimopro/synthid_v2_fpr/carbon --status
+  --output-root <scratch>/synthid_v2_fpr/carbon --status
 ```
 
 Repeat the identical command in each new allocation to resume. Until both models' full generation

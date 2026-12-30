@@ -121,7 +121,7 @@ The four-prompt smoke passed inside existing Lonestar6 job `3399876` on 2026-08-
 session then opened `ssh login1` and submitted the full dependency chain from the authenticated
 login shell: GPU job `3400018` in `gpu-a100` and post-processing job `3400019` in `normal` with
 dependency `afterok:3400018`, against output root
-`/scratch/10899/kimopro/carbon_synthid_validation_hpc_v2`.
+`<scratch>/carbon_synthid_validation_hpc_v2`.
 
 **That chain was then cancelled by the account owner before either job started.** `sacct` records
 both as `CANCELLED by 903286` with zero elapsed time and no start time; `3400019` shows reason
@@ -132,7 +132,7 @@ that killed `3400015` did not recur.
 ### Completed Carbon SynthID run
 
 The final generation job was submitted on 2026-08-29 at 12:11:42Z against
-`/scratch/10899/kimopro/carbon_synthid_validation_hpc_v3`:
+`<scratch>/carbon_synthid_validation_hpc_v3`:
 
 | Job | Name | Partition | Dependency | Outcome |
 |---|---|---|---|---|
@@ -142,7 +142,7 @@ The final generation job was submitted on 2026-08-29 at 12:11:42Z against
 Job `3400067` wrote a complete generation summary before Slurm stopped it: 256 prompts, two draws,
 1,024 sequences, 524,288 generated tokens, and 3,145,728 generated bases. Its two sequence JSONL
 files were copied byte-for-byte into the final analysis root
-`/scratch/10899/kimopro/carbon_synthid_validation_hpc_v4`; their SHA-256 digests are
+`<scratch>/carbon_synthid_validation_hpc_v4`; their SHA-256 digests are
 `3b363ff9e5640d0d24e2f0f65db0f576ac2bc5f60da13adbc51cf68e48530f9d` and
 `40cea992524e194cb54fa9e08ae53e9e60b46f3428860bea9c162c4f7612fab2`.
 
@@ -179,7 +179,7 @@ Smoke numbers and their interpretation boundary are recorded in
 ### Completed GENERator SynthID replication
 
 The full GENERator replication used output root
-`/scratch/10899/kimopro/generator_synthid_validation_hpc_v1` and the same two-GPU generation layout.
+`<scratch>/generator_synthid_validation_hpc_v1` and the same two-GPU generation layout.
 Its scientific source tree was frozen before execution with SHA-256
 `96f8418f13cfec283cdfa2d4ea7c228a6c96ce99569b029dbda91c9efeb1a989`.
 
