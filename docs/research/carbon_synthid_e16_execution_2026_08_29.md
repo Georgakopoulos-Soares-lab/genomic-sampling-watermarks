@@ -3,7 +3,7 @@
 ## Outcome
 
 The Carbon SynthID validation completed successfully. The evidence-selected root is
-`/scratch/10899/kimopro/carbon_synthid_validation_hpc_v4`; its generation corpus is a byte-identical
+`<scratch>/carbon_synthid_validation_hpc_v4`; its generation corpus is a byte-identical
 copy of the completed CUDA generation under `..._hpc_v3`. The strict validator passed after all
 256 fixed states, 1,024 generated sequences, ten figure pairs, and the report were present.
 
@@ -37,14 +37,14 @@ Model and tokenizer access was local-only.
 The generation submission was:
 
 ```bash
-/home1/10899/kimopro/WORK/miniconda3/bin/python3 scripts/hpc/submit_carbon_synthid_validation.py --profile full --account MCB25091 --output-root /scratch/10899/kimopro/carbon_synthid_validation_hpc_v3 --gpu-partition gpu-a100-dev --gpu-time 02:00:00
+<home>/WORK/miniconda3/bin/python3 scripts/hpc/submit_carbon_synthid_validation.py --profile full --account <allocation> --output-root <scratch>/carbon_synthid_validation_hpc_v3 --gpu-partition gpu-a100-dev --gpu-time 02:00:00
 ```
 
 Each fixed-state worker used the following command, with `CASE_ID` replaced by one of the 256 frozen
 prompt IDs. Four disjoint workers ran concurrently:
 
 ```bash
-env HF_HUB_DISABLE_TELEMETRY=1 TOKENIZERS_PARALLELISM=false OMP_NUM_THREADS=2 /scratch/10899/kimopro/gsw-analysis-venv/bin/python scripts/run_carbon_large_distribution.py --output-root /scratch/10899/kimopro/carbon_synthid_validation_hpc_v4 --cohort-jsonl data/processed/ncbi_refseq_eukaryote_windows_large_v1/prompts.jsonl --draw-zero-sequences /scratch/10899/kimopro/carbon_synthid_validation_hpc_v4/generation/draw_00_sequences.jsonl --case-id CASE_ID --state-token-index 64 --draws 5000 --replicates 999 --gof-seed 2718 --negative-control-states 8 --experiment-label carbon-synthid-validation-v1/distribution --tournament-depth 30 --context-tokens 4 --context-history-size 1024 --key-average-replicates 64 --device cpu --dtype bfloat16 --cache-dir .cache/huggingface --local-files-only --bootstrap-replicates 20000 --permutation-replicates 100000 --analysis-seed 2718
+env HF_HUB_DISABLE_TELEMETRY=1 TOKENIZERS_PARALLELISM=false OMP_NUM_THREADS=2 <scratch>/gsw-analysis-venv/bin/python scripts/run_carbon_large_distribution.py --output-root <scratch>/carbon_synthid_validation_hpc_v4 --cohort-jsonl data/processed/ncbi_refseq_eukaryote_windows_large_v1/prompts.jsonl --draw-zero-sequences <scratch>/carbon_synthid_validation_hpc_v4/generation/draw_00_sequences.jsonl --case-id CASE_ID --state-token-index 64 --draws 5000 --replicates 999 --gof-seed 2718 --negative-control-states 8 --experiment-label carbon-synthid-validation-v1/distribution --tournament-depth 30 --context-tokens 4 --context-history-size 1024 --key-average-replicates 64 --device cpu --dtype bfloat16 --cache-dir .cache/huggingface --local-files-only --bootstrap-replicates 20000 --permutation-replicates 100000 --analysis-seed 2718
 ```
 
 The distribution finalizer used the same arguments without `--case-id`, plus
@@ -53,24 +53,24 @@ one frozen prompt ID; the primary forward pass and disjoint tail/gap resumes nev
 targeted the same missing shard:
 
 ```bash
-env HF_HUB_DISABLE_TELEMETRY=1 TOKENIZERS_PARALLELISM=false OMP_NUM_THREADS=2 /scratch/10899/kimopro/gsw-analysis-venv/bin/python scripts/analyze_carbon_large_sequences.py --output-root /scratch/10899/kimopro/carbon_synthid_validation_hpc_v4 --cohort-jsonl data/processed/ncbi_refseq_eukaryote_windows_large_v1/prompts.jsonl --draw-index 0 --draw-index 1 --case-id CASE_ID --device cpu --dtype bfloat16 --cache-dir .cache/huggingface --local-files-only --bootstrap-replicates 20000 --permutation-replicates 100000 --analysis-seed 2718
+env HF_HUB_DISABLE_TELEMETRY=1 TOKENIZERS_PARALLELISM=false OMP_NUM_THREADS=2 <scratch>/gsw-analysis-venv/bin/python scripts/analyze_carbon_large_sequences.py --output-root <scratch>/carbon_synthid_validation_hpc_v4 --cohort-jsonl data/processed/ncbi_refseq_eukaryote_windows_large_v1/prompts.jsonl --draw-index 0 --draw-index 1 --case-id CASE_ID --device cpu --dtype bfloat16 --cache-dir .cache/huggingface --local-files-only --bootstrap-replicates 20000 --permutation-replicates 100000 --analysis-seed 2718
 ```
 
 The model-free sequence finalizer, detector comparison, detection analysis, presentation, and strict
 validation commands were:
 
 ```bash
-env HF_HUB_DISABLE_TELEMETRY=1 TOKENIZERS_PARALLELISM=false OMP_NUM_THREADS=2 /scratch/10899/kimopro/gsw-analysis-venv/bin/python scripts/analyze_carbon_large_sequences.py --output-root /scratch/10899/kimopro/carbon_synthid_validation_hpc_v4 --cohort-jsonl data/processed/ncbi_refseq_eukaryote_windows_large_v1/prompts.jsonl --draw-index 0 --draw-index 1 --device cpu --dtype bfloat16 --cache-dir .cache/huggingface --local-files-only --bootstrap-replicates 20000 --permutation-replicates 100000 --analysis-seed 2718 --finalize --expected-sequence-count 1024
+env HF_HUB_DISABLE_TELEMETRY=1 TOKENIZERS_PARALLELISM=false OMP_NUM_THREADS=2 <scratch>/gsw-analysis-venv/bin/python scripts/analyze_carbon_large_sequences.py --output-root <scratch>/carbon_synthid_validation_hpc_v4 --cohort-jsonl data/processed/ncbi_refseq_eukaryote_windows_large_v1/prompts.jsonl --draw-index 0 --draw-index 1 --device cpu --dtype bfloat16 --cache-dir .cache/huggingface --local-files-only --bootstrap-replicates 20000 --permutation-replicates 100000 --analysis-seed 2718 --finalize --expected-sequence-count 1024
 
-PYTHONPATH=src python3 scripts/compare_synthid_detectors.py --output-root /scratch/10899/kimopro/carbon_synthid_validation_hpc_v4 --draw-index 0 --draw-index 1 --token-lengths 64 512 --tournament-depth 30 --context-tokens 4 --context-history-size 1024
+PYTHONPATH=src python3 scripts/compare_synthid_detectors.py --output-root <scratch>/carbon_synthid_validation_hpc_v4 --draw-index 0 --draw-index 1 --token-lengths 64 512 --tournament-depth 30 --context-tokens 4 --context-history-size 1024
 
-PYTHONPATH=src /scratch/10899/kimopro/gsw-analysis-venv/bin/python scripts/run_carbon_large_detection.py --output-root /scratch/10899/kimopro/carbon_synthid_validation_hpc_v4 --cohort-jsonl data/processed/ncbi_refseq_eukaryote_windows_large_v1/prompts.jsonl --draw-index 0 --draw-index 1 --token-lengths 64 128 256 512 --target-fpr 0.01 --threshold-source analytic --calibration-prompts 64 --experiment-label carbon-synthid-validation-v1 --tournament-depth 30 --context-tokens 4 --context-history-size 1024 --bootstrap-replicates 20000 --permutation-replicates 100000 --analysis-seed 2718 --finalize --expected-pair-count 512
+PYTHONPATH=src <scratch>/gsw-analysis-venv/bin/python scripts/run_carbon_large_detection.py --output-root <scratch>/carbon_synthid_validation_hpc_v4 --cohort-jsonl data/processed/ncbi_refseq_eukaryote_windows_large_v1/prompts.jsonl --draw-index 0 --draw-index 1 --token-lengths 64 128 256 512 --target-fpr 0.01 --threshold-source analytic --calibration-prompts 64 --experiment-label carbon-synthid-validation-v1 --tournament-depth 30 --context-tokens 4 --context-history-size 1024 --bootstrap-replicates 20000 --permutation-replicates 100000 --analysis-seed 2718 --finalize --expected-pair-count 512
 
-/scratch/10899/kimopro/gsw-analysis-venv/bin/python scripts/plot_carbon_large_validation.py --output-root /scratch/10899/kimopro/carbon_synthid_validation_hpc_v4
+<scratch>/gsw-analysis-venv/bin/python scripts/plot_carbon_large_validation.py --output-root <scratch>/carbon_synthid_validation_hpc_v4
 
-/scratch/10899/kimopro/gsw-analysis-venv/bin/python scripts/render_carbon_large_report.py --output-root /scratch/10899/kimopro/carbon_synthid_validation_hpc_v4
+<scratch>/gsw-analysis-venv/bin/python scripts/render_carbon_large_report.py --output-root <scratch>/carbon_synthid_validation_hpc_v4
 
-PYTHONPATH=src /scratch/10899/kimopro/gsw-analysis-venv/bin/python scripts/validate_carbon_large_validation.py --output-root /scratch/10899/kimopro/carbon_synthid_validation_hpc_v4 --expected-prompts 256 --expected-draws 2 --expected-generated-tokens 512 --expected-states 256 --calibration-prompts 64 --require-figures --require-report
+PYTHONPATH=src <scratch>/gsw-analysis-venv/bin/python scripts/validate_carbon_large_validation.py --output-root <scratch>/carbon_synthid_validation_hpc_v4 --expected-prompts 256 --expected-draws 2 --expected-generated-tokens 512 --expected-states 256 --calibration-prompts 64 --require-figures --require-report
 ```
 
 ## Result summary

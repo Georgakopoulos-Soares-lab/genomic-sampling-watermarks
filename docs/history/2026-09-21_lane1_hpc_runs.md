@@ -362,7 +362,7 @@ without written author sign-off in this file.**
   indel occurs roughly every 100 bases, while the shortest evaluated window is 384 bases, so no
   candidate window retains a clean reading frame and detection should fail. The breakdown point is
   the deliverable, not a defence.
-- **Author sign-off: SIGNED 2026-09-24 — kimonaspro99@gmail.com.** Authorised in session on
+- **Author sign-off: SIGNED 2026-09-24 — Kimon Antonios Provatas.** Authorised in session on
   2026-09-24, conditional on the results honestly supporting a threat-model change, and confirmed
   on 2026-09-24 after the pilot result was reviewed. A **pilot only** was run under this
   authorisation, classified `pilot_not_admitted_evidence`; its numbers appear in the delta packet

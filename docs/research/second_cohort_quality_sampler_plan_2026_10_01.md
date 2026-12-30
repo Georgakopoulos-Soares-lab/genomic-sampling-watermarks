@@ -89,7 +89,7 @@ Use all 1,608 prompts: the 64 set-aside prompts were not used for anything in th
 ## Prerequisites
 
 0. **Copy the generated sequences off TACC scratch now. This is the most urgent item.**
-   - The second cohort's continuations exist only under `/scratch/10899/kimopro/synthid_v2_fpr/`
+   - The second cohort's continuations exist only under `<scratch>/synthid_v2_fpr/`
      `{carbon,generator}/`. The repository kept only summaries and detection trials.
    - Lonestar6 purges scratch files not accessed for about 10 days. These were last read for
      the edit-rate series around 2026-09-24.
